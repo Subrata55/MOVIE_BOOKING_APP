@@ -1,0 +1,33 @@
+{
+  "name": "project-movie-booking-backend-app",
+  "version": "1.0.0",
+  "description": "This is a backend API application for Movie Booking, similar to BMS",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "npx nodemon index.js"
+  },
+  "author": "Sanket Singh",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^0.27.2",
+    "bcrypt": "^5.0.1",
+    "body-parser": "^1.20.0",
+    "bullmq": "^5.71.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.1",
+    "express": "^4.18.1",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.3.1",
+    "helmet": "^8.1.0",
+    "ioredis": "^5.10.1",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^6.5.3",
+    "morgan": "^1.10.1",
+    "nodemon": "^2.0.19",
+    "socket.io": "^4.8.3",
+    "stripe": "^20.4.1",
+    "winston": "^3.19.0"
+  }
+}

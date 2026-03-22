@@ -1,0 +1,104 @@
+# 🎬 MOVIE BOOKING APP — DATABASE & WORKFLOW GUIDE
+
+This document explains what you need to do to set up the local database properly and how the application features work from end to end.
+
+---
+
+## 💾 1. LOCAL DATABASE & REDIS SETUP (REQUIRED)
+
+The application has been upgraded to use MongoDB Transactions (for atomic bookings and payments). 
+Because of this, a standard standalone local MongoDB instance WILL NOT WORK. You MUST run MongoDB as a Replica Set. The app also requires Redis for performance caching.
+
+### The Easiest Way: Using Docker Compose
+We have provided a `docker-compose.yml` file that sets up both MongoDB (in replica set mode) and Redis automatically on your local machine.
+
+1. Install Docker Desktop if you haven't already.
+2. Open a terminal in the root folder (`Movie_Booking_APP`).
+3. Run the following command:
+   ```bash
+   docker-compose up -d
+   ```
+4. This will start:
+   - MongoDB Replica Set on `localhost:27017`
+   - Redis on `localhost:6379`
+5. Ensure your backend `.env` file (`Movie_Booking_API_Node-master/.env`) has these two variables:
+   ```env
+   DB_URL=mongodb://localhost:27017/movie_booking_dev
+   REDIS_URL=redis://localhost:6379
+   ```
+
+*(Note: If you want to run MongoDB locally without Docker, you must start your mongod process with the `--replSet rs0` flag and manually run `rs.initiate()` in the Mongo shell. Docker handles all this for you automatically).*
+
+---
+
+## 🚀 2. RUNNING THE PROJECT APP MANUALLY
+
+Once your local databases (Mongo & Redis) are running:
+
+### Terminal 1 - Start the Backend API
+```bash
+cd Movie_Booking_API_Node-master
+npm install
+npm start
+```
+The backend API will start at `http://localhost:3000`.
+
+### Terminal 2 - Start the React Frontend
+```bash
+cd movie-booking-frontend
+npm install
+npm run dev
+```
+The frontend will start at `http://localhost:5173` and is configured to automatically talk to your local backend. Open this URL in your browser.
+
+---
+
+## 👥 3. HOW THE FEATURES WORK (USER WORKFLOWS)
+
+The system is role-based. There are three roles: CUSTOMER, CLIENT (Theatre Owner), and ADMIN.
+
+### Workflow 1: System Initialization (The "God" User)
+When you first start the app, the database is empty. You need an ADMIN to manage the system.
+1. A new user signs up via the React frontend. By default, they are a 'CUSTOMER'.
+2. To make this first user an ADMIN, you have to do it manually in the database (since only admins can promote others).
+   - Open MongoDB Compass and connect to `mongodb://localhost:27017/movie_booking_dev`.
+   - Go to the `users` collection.
+   - Edit the newly created user document: change `userRole` to `"ADMIN"` and `userStatus` to `"APPROVED"`.
+   - Now this user is the super admin!
+
+### Workflow 2: Admin Operations (Setting up the catalogue)
+Now the Admin logs in and sets up the movies and theatres.
+1. **Login:** Admin logs in via the React frontend.
+2. **Add Movies:** Admin creates a movie (e.g., "Inception").
+3. **Add Theatres:** Admin creates a theatre (e.g., "PVR Cinema").
+4. **Link Movies to Theatres:** Admin specifies which movies are currently running in which theatre.
+5. **Create Shows:** Admin schedules a show by combining a Movie, a Theatre, a Time (e.g., "18:00"), the Ticket Price, and available Seats.
+
+### Workflow 3: Customer Booking Journey
+A regular customer wants to watch a movie.
+1. **Signup/Login:** Customer signs up or logs in.
+2. **Browse Movies:** Customer navigates to the Home page to see available movies.
+3. **View Details & Shows:** Customer clicks a movie to find out what theatres and times are playing it.
+4. **Book Seats (The Transaction):**
+   - Customer selects a show, enters the number of seats, and hits "Book Now".
+   - The backend checks if seats are available and calculates the total cost.
+   - A Booking record is temporarily created in an `"IN_PROCESS"` state.
+5. **Payment (The Atomic Action):**
+   - Customer is redirected to the payment page.
+   - **CRITICAL:** If the payment succeeds, the system *atomically* deducts the seats from the show capacity, marks the Payment as `"SUCCESS"`, and the Booking as `"SUCCESSFULL"`. If any step fails, everything safely rolls back.
+   - The customer has **5 minutes** to complete this payment, otherwise, the backend automatically expires the booking.
+
+### Workflow 4: Reviewing Bookings
+- Customers can go to the "My Bookings" page to view their personal history.
+- Admins have API access to view ALL bookings across the entire system.
+
+---
+
+## 🔑 QUICK TESTING SUMMARY
+To test this whole system manually:
+1. Run `docker-compose up -d` to start Mongo and Redis.
+2. Start the Node backend and React frontend.
+3. Create an account -> Manually change it to "ADMIN" and "APPROVED" in MongoDB.
+4. Login as Admin -> Create Movie -> Create Theatre -> Add Movie to Theatre -> Create Show.
+5. Create a second account -> Login as Customer.
+6. Customer -> Browse Movie -> Pick Show -> Enter Seats -> Book -> Pay -> Success!

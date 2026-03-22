@@ -1,0 +1,206 @@
+/* ═══ Booking Layout ═══ */
+.booking-page {
+    background-color: var(--bg-primary);
+    min-height: 100vh;
+    padding: 2rem 0;
+}
+
+.booking-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 3rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* ═══ Seat Map ═══ */
+.seat-map-section {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid var(--border);
+}
+
+.screen-indicator {
+    width: 80%;
+    height: 10px;
+    background: #444;
+    margin-bottom: 4rem;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 15px 30px rgba(255,255,255,0.1);
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.screen-indicator::after {
+    content: 'SCREEN THIS WAY';
+    position: absolute;
+    top: 20px;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2rem;
+}
+
+.seat-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 3rem;
+    user-select: none;
+}
+
+.seat-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.row-label {
+    width: 25px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.seat {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--success);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--success);
+}
+
+.seat:hover:not(.occupied) {
+    background-color: var(--success);
+    color: white;
+}
+
+.seat.selected {
+    background-color: var(--success) !important;
+    color: white !important;
+    border-color: var(--success);
+    transform: scale(1.1);
+}
+
+.seat.occupied {
+    background-color: #333;
+    border-color: #333;
+    color: #111;
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.seat.spacer {
+    border: none;
+    cursor: default;
+}
+
+/* ═══ Legend ═══ */
+.seat-legend {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.legend-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+}
+
+.legend-box.available { border: 1px solid var(--success); }
+.legend-box.selected { background: var(--success); }
+.legend-box.occupied { background: #333; }
+
+/* ═══ Sidebar / Checkout ═══ */
+.booking-summary-sidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.summary-header h2 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+.selection-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.detail-row .label { color: var(--text-secondary); }
+.detail-row .value { font-weight: 700; color: var(--text-primary); text-align: right; }
+
+.selected-seats-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.seat-tag {
+    background: rgba(248, 68, 100, 0.1);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border: 1px solid rgba(248, 68, 100, 0.2);
+}
+
+.total-payment {
+    padding-top: 1.5rem;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.total-payment .price {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+    .booking-container { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    .seat-map-section { padding: 1.5rem 1rem; overflow-x: auto; align-items: flex-start; }
+    .seat-grid { width: 600px; } /* Force scroll for grid on mobile */
+}

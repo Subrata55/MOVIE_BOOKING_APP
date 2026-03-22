@@ -1,0 +1,292 @@
+/* ═══ Movie Hero (Premium Glassmorphism) ═══ */
+.movie-detail {
+    padding-top: 0;
+}
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(40px) brightness(0.4);
+    transform: scale(1.1);
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--bg-primary) 0%, rgba(11, 14, 20, 0.4) 50%, transparent 100%);
+    z-index: 2;
+}
+
+.hero-content-wrapper {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    gap: 3rem;
+    padding: 4rem 0;
+}
+
+.hero-poster-container {
+    flex-shrink: 0;
+    width: 300px;
+    position: relative;
+}
+
+.hero-poster-container img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.hero-info-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+.hero-info-main h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.hero-badge-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.rating-pill {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+}
+
+.rating-pill span { color: #FFD700; }
+
+.hero-summary {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.8);
+    max-width: 700px;
+    margin-bottom: 2rem;
+}
+
+/* ═══ Detail Body Sections ═══ */
+.detail-body {
+    padding: 4rem 0;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+}
+
+/* ═══ Cast Section (Circular Avatars) ═══ */
+.cast-section {
+    margin-bottom: 4rem;
+}
+
+.section-head {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 1rem;
+}
+
+.cast-grid {
+    display: flex;
+    gap: 2.5rem;
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    scrollbar-width: none;
+}
+
+.cast-grid::-webkit-scrollbar { display: none; }
+
+.cast-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 100px;
+}
+
+.avatar-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: var(--bg-secondary);
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cast-member:hover .avatar-circle {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+
+.cast-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.cast-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* ═══ Showtime Picker & Sidebar ═══ */
+.showtimes-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    height: fit-content;
+    position: sticky;
+    top: 2rem;
+}
+
+.date-scroller {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.date-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+    padding: 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.date-tab:hover { border-color: var(--accent); }
+.date-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.date-tab .day { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+.date-tab .date { font-size: 1.2rem; font-weight: 800; }
+
+.shows-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.theatre-group {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.theatre-group:last-child { border-bottom: none; }
+
+.theatre-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.time-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.time-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    min-width: 120px;
+}
+
+.time-chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    transform: translateY(-2px);
+}
+
+.chip-time {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.chip-theatre {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.time-chip:hover .chip-theatre {
+    color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+    .detail-body { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+    .hero-content-wrapper { flex-direction: column; gap: 2rem; padding: 2rem 0; }
+    .hero-poster-container { width: 100%; display: flex; justify-content: center; }
+    .hero-info-main { text-align: center; align-items: center; }
+    .hero-info-main h1 { font-size: 2.25rem; }
+    .hero-badge-row { justify-content: center; }
+}

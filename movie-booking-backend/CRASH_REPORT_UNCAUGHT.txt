@@ -1,0 +1,6 @@
+Error: listen EADDRINUSE: address already in use :::3000
+    at Server.setupListenHandle [as _listen2] (node:net:1937:16)
+    at listenInCluster (node:net:1994:12)
+    at Server.listen (node:net:2099:7)
+    at startServer (C:\Users\subra\OneDrive\Desktop\Movie_Booking_APP\Movie_Booking_API_Node-master\index.js:140:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
